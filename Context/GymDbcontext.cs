@@ -7,10 +7,13 @@ namespace MVC02.Context
     public class GymDbcontextc : DbContext
 
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+
+        public GymDbcontextc(DbContextOptions<GymDbcontextc> options) : base(options)
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=GymDb;Trusted_Connection=True; TrustServerCertificate=true;");
+
         }
+
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
