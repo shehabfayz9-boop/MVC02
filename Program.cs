@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using MVC02.Context;
 using MVC02.Repositories.Classes;
 using MVC02.Repositories.Interfaces;
+using MVC02.Services.Classes;
+using MVC02.Services.Interfaces;
 
 namespace MVC02
 {
@@ -17,11 +19,13 @@ namespace MVC02
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
-
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
 
 
-
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
 
             var app = builder.Build();
 

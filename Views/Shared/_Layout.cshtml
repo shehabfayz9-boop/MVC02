@@ -35,18 +35,18 @@
                 <div class="nav-group">
                     <div class="nav-label">People</div>
                     <!-- BACKEND: Member / Index  -->
-                    <a class="nav-link-r" href="#"><i class="bi bi-people"></i> Members</a>
+                    <a asp-controller="Member" asp-action="Index" class="nav-link-r"><i class="bi bi-people"></i> Members</a>
                     <!-- BACKEND: Trainer / Index  -->
-                    <a class="nav-link-r" href="#"><i class="bi bi-person-badge"></i> Trainers</a>
+                    <a asp-controller="Trainer" asp-action="Index" class="nav-link-r"><i class="bi bi-person-badge"></i> Trainers</a>
                 </div>
                 <div class="nav-group">
                     <div class="nav-label">Gym</div>
                     <!-- BACKEND: Plan / Index -->
-                    <a class="nav-link-r" href="plans.html"><i class="bi bi-tags"></i> Plans</a>
+                    <a asp-controller="Plan" asp-action="Index" class="nav-link-r"><i class="bi bi-tags"></i> Plans</a>
                     <!-- BACKEND: Membership / Index  -->
-                    <a class="nav-link-r" href="#"><i class="bi bi-card-checklist"></i> Memberships</a>
+                    <a asp-controller="Membership" asp-action="Index" class="nav-link-r"><i class="bi bi-card-checklist"></i> Memberships</a>
                     <!-- BACKEND: Session / Index -->
-                    <a class="nav-link-r" href="#"><i class="bi bi-calendar-week"></i> Sessions</a>
+                    <a asp-controller="Session" asp-action="Index" class="nav-link-r"><i class="bi bi-calendar-week"></i> Sessions</a>
                 </div>
             </nav>
 
@@ -79,6 +79,7 @@
 
    
     
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
 
     <script src="~/js/site.js"></script>
   
