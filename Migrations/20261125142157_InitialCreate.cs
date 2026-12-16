@@ -25,7 +25,7 @@ namespace MVC02.Migrations
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Name = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
                     Email = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
-                    phoneNumber = table.Column<string>(type: "varchar(11)", maxLength: 11, nullable: false),
+                    Phone = table.Column<string>(type: "varchar(11)", maxLength: 11, nullable: false),
                     DateOfBirth = table.Column<DateOnly>(type: "date", nullable: false),
                     Gender = table.Column<int>(type: "int", nullable: false)
                 },
@@ -33,7 +33,7 @@ namespace MVC02.Migrations
                 {
                     table.PrimaryKey("PK_Members", x => x.Id);
                     table.CheckConstraint("GymUser_EmailCheck", "Email LIKE '%@%.com'");
-                    table.CheckConstraint("GymUser_PhoneNumberCheck", "LEN(phoneNumber) = 11 AND (phoneNumber LIKE '010%' OR phoneNumber LIKE '011%' OR phoneNumber LIKE '012%' OR phoneNumber LIKE '015%')");
+                    table.CheckConstraint("GymUser_PhoneNumberCheck", "LEN(Phone) = 11 AND (Phone LIKE '010%' OR Phone LIKE '011%' OR Phone LIKE '012%' OR Phone LIKE '015%')");
                 });
 
             migrationBuilder.CreateTable(
@@ -70,7 +70,7 @@ namespace MVC02.Migrations
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Name = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
                     Email = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
-                    phoneNumber = table.Column<string>(type: "varchar(11)", maxLength: 11, nullable: false),
+                    Phone = table.Column<string>(type: "varchar(11)", maxLength: 11, nullable: false),
                     DateOfBirth = table.Column<DateOnly>(type: "date", nullable: false),
                     Gender = table.Column<int>(type: "int", nullable: false)
                 },
@@ -78,7 +78,7 @@ namespace MVC02.Migrations
                 {
                     table.PrimaryKey("PK_Trainers", x => x.Id);
                     table.CheckConstraint("GymUser_EmailCheck1", "Email LIKE '%@%.com'");
-                    table.CheckConstraint("GymUser_PhoneNumberCheck1", "LEN(phoneNumber) = 11 AND (phoneNumber LIKE '010%' OR phoneNumber LIKE '011%' OR phoneNumber LIKE '012%' OR phoneNumber LIKE '015%')");
+                    table.CheckConstraint("GymUser_PhoneNumberCheck1", "LEN(Phone) = 11 AND (Phone LIKE '010%' OR Phone LIKE '011%' OR Phone LIKE '012%' OR Phone LIKE '015%')");
                 });
 
             migrationBuilder.CreateTable(
@@ -145,9 +145,9 @@ namespace MVC02.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_Members_phoneNumber",
+                name: "IX_Members_Phone",
                 table: "Members",
-                column: "phoneNumber",
+                column: "Phone",
                 unique: true);
 
             migrationBuilder.CreateIndex(
@@ -172,9 +172,9 @@ namespace MVC02.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_Trainers_phoneNumber",
+                name: "IX_Trainers_Phone",
                 table: "Trainers",
-                column: "phoneNumber",
+                column: "Phone",
                 unique: true);
         }
 

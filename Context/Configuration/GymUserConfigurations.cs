@@ -13,7 +13,7 @@ namespace MVC02.Context.Configuration
                 .HasColumnType("varchar")
                 .HasMaxLength(50);
 
-            builder.Property(x => x.phoneNumber)
+            builder.Property(x => x.Phone)
                 .HasColumnType("varchar")
                 .HasMaxLength(11);
 
@@ -26,12 +26,12 @@ namespace MVC02.Context.Configuration
             builder.HasIndex(x => x.Email)
                 .IsUnique();
 
-            builder.HasIndex(x => x.phoneNumber)
+            builder.HasIndex(x => x.Phone)
                 .IsUnique();
 
             builder.ToTable(T =>
             { T.HasCheckConstraint("GymUser_EmailCheck" , "Email LIKE '%@%.com'");
-                T.HasCheckConstraint("GymUser_PhoneNumberCheck", "LEN(phoneNumber) = 11 AND (phoneNumber LIKE '010%' OR phoneNumber LIKE '011%' OR phoneNumber LIKE '012%' OR phoneNumber LIKE '015%')");
+                T.HasCheckConstraint("GymUser_PhoneNumberCheck", "LEN(Phone) = 11 AND (Phone LIKE '010%' OR Phone LIKE '011%' OR Phone LIKE '012%' OR Phone LIKE '015%')");
             });
 
 

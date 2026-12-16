@@ -1,4 +1,4 @@
-﻿using MVC02.Entities;
+﻿using GymManagement.ViewModels.Members;
 using MVC02.ViewModels.Member;
 
 namespace MVC02.Services.Interfaces
@@ -6,5 +6,12 @@ namespace MVC02.Services.Interfaces
     public interface IMemberService
     {
         Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default);
+        Task<MemberDetailsViewModel> GetMemberDetailsAsync(int id, CancellationToken ct = default);
+
+        Task<bool> AddAsync(CreateMemberViewModel creatMember, CancellationToken ct = default);
+
+        Task<UpdateMemberViewModel>  GetMemberToUpdateAsync(int id, CancellationToken ct = default);
+
+        Task<bool> UpdateMemberAsync( int id, UpdateMemberViewModel updateMember, CancellationToken ct = default);
     }
 }

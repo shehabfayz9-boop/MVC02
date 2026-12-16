@@ -53,13 +53,13 @@ namespace MVC02.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar");
 
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("phoneNumber")
+                    b.Property<string>("Phone")
                         .IsRequired()
                         .HasMaxLength(11)
                         .HasColumnType("varchar");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("photo")
                         .IsRequired()
@@ -87,14 +87,14 @@ namespace MVC02.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.HasIndex("phoneNumber")
+                    b.HasIndex("Phone")
                         .IsUnique();
 
                     b.ToTable("Members", t =>
                         {
                             t.HasCheckConstraint("GymUser_EmailCheck", "Email LIKE '%@%.com'");
 
-                            t.HasCheckConstraint("GymUser_PhoneNumberCheck", "LEN(phoneNumber) = 11 AND (phoneNumber LIKE '010%' OR phoneNumber LIKE '011%' OR phoneNumber LIKE '012%' OR phoneNumber LIKE '015%')");
+                            t.HasCheckConstraint("GymUser_PhoneNumberCheck", "LEN(Phone) = 11 AND (Phone LIKE '010%' OR Phone LIKE '011%' OR Phone LIKE '012%' OR Phone LIKE '015%')");
                         });
                 });
 
@@ -250,13 +250,13 @@ namespace MVC02.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar");
 
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("phoneNumber")
+                    b.Property<string>("Phone")
                         .IsRequired()
                         .HasMaxLength(11)
                         .HasColumnType("varchar");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<int>("specialty")
                         .HasColumnType("int");
@@ -283,7 +283,7 @@ namespace MVC02.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.HasIndex("phoneNumber")
+                    b.HasIndex("Phone")
                         .IsUnique();
 
                     b.ToTable("Trainers", t =>
@@ -291,7 +291,7 @@ namespace MVC02.Migrations
                             t.HasCheckConstraint("GymUser_EmailCheck", "Email LIKE '%@%.com'")
                                 .HasName("GymUser_EmailCheck1");
 
-                            t.HasCheckConstraint("GymUser_PhoneNumberCheck", "LEN(phoneNumber) = 11 AND (phoneNumber LIKE '010%' OR phoneNumber LIKE '011%' OR phoneNumber LIKE '012%' OR phoneNumber LIKE '015%')")
+                            t.HasCheckConstraint("GymUser_PhoneNumberCheck", "LEN(Phone) = 11 AND (Phone LIKE '010%' OR Phone LIKE '011%' OR Phone LIKE '012%' OR Phone LIKE '015%')")
                                 .HasName("GymUser_PhoneNumberCheck1");
                         });
                 });
